@@ -1,0 +1,346 @@
+swagger: "2.0"
+info:
+  description: Quick start project using Java, Spring boot and MongoDB
+  version: 1.0.0
+  title: Quick start project
+  contact:
+    name: Maxime Beugnet
+    url: https://github.com/MaBeuLux88
+    email: maxime.beugnet@gmail.com
+  license:
+    name: Apache License Version 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+host: localhost:8080
+basePath: /
+schemes:
+  - http
+tags:
+  - name: person-controller
+    description: Person Controller
+paths:
+  /api/person:
+    post:
+      tags:
+        - person-controller
+      summary: postPerson
+      operationId: postPersonUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: person
+          description: person
+          required: true
+          schema:
+            $ref: '#/definitions/PersonReq'
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/PersonRes'
+    put:
+      tags:
+        - person-controller
+      summary: putPerson
+      operationId: putPersonUsingPUT
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: person
+          description: person
+          required: true
+          schema:
+            $ref: '#/definitions/PersonReq'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PersonRes'
+  /api/person/{id}:
+    get:
+      tags:
+        - person-controller
+      summary: getPerson
+      operationId: getPersonUsingGET
+      produces:
+        - application/json
+      parameters:
+        - name: id
+          in: path
+          description: id
+          required: true
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/PersonRes'
+        "404":
+          description: Not Found
+    delete:
+      tags:
+        - person-controller
+      summary: deletePerson
+      operationId: deletePersonUsingDELETE
+      produces:
+        - application/json
+      parameters:
+        - name: id
+          in: path
+          description: id
+          required: true
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: integer
+            format: int64
+  /api/persons:
+    get:
+      tags:
+        - person-controller
+      summary: getPersons
+      operationId: getPersonsUsingGET
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonRes'
+    post:
+      tags:
+        - person-controller
+      summary: postPersons
+      operationId: postPersonsUsingPOST
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: persons
+          description: persons
+          required: true
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonReq'
+            minItems: 1
+      responses:
+        "201":
+          description: Created
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonRes'
+    put:
+      tags:
+        - person-controller
+      summary: putPerson
+      operationId: putPersonUsingPUT_1
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: persons
+          description: persons
+          required: true
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonReq'
+            minItems: 1
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: integer
+            format: int64
+    delete:
+      tags:
+        - person-controller
+      summary: deletePersons
+      operationId: deletePersonsUsingDELETE
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: integer
+            format: int64
+  /api/persons/averageAge:
+    get:
+      tags:
+        - person-controller
+      summary: averageAge
+      operationId: averageAgeUsingGET
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: number
+            format: double
+  /api/persons/count:
+    get:
+      tags:
+        - person-controller
+      summary: getCount
+      operationId: getCountUsingGET
+      produces:
+        - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: integer
+            format: int64
+  /api/persons/{ids}:
+    get:
+      tags:
+        - person-controller
+      summary: getPersons
+      operationId: getPersonsUsingGET_1
+      produces:
+        - application/json
+      parameters:
+        - name: ids
+          in: path
+          description: ids
+          required: true
+          type: array
+          items:
+            type: string
+            pattern: ^[0-9a-fA-F]{24}$
+          collectionFormat: csv
+          minItems: 1
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/PersonRes'
+    delete:
+      tags:
+        - person-controller
+      summary: deletePersons
+      operationId: deletePersonsUsingDELETE_1
+      produces:
+        - application/json
+      parameters:
+        - name: ids
+          in: path
+          description: ids
+          required: true
+          type: array
+          items:
+            type: string
+            pattern: ^[0-9a-fA-F]{24}$
+          collectionFormat: csv
+          minItems: 1
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: integer
+            format: int64
+definitions:
+  Address:
+    type: object
+    properties:
+      city:
+        type: string
+        x-nullable: true
+      country:
+        type: string
+        x-nullable: true
+      number:
+        type: integer
+        format: int32
+      postcode:
+        type: string
+        x-nullable: true
+      street:
+        type: string
+        x-nullable: true
+    title: Address
+  Car:
+    type: object
+    properties:
+      brand:
+        type: string
+        x-nullable: true
+      maxSpeedKmH:
+        type: number
+        format: float
+        x-nullable: true
+      model:
+        type: string
+        x-nullable: true
+    title: Car
+  PersonReq:
+    type: object
+    properties:
+      address:
+        $ref: '#/definitions/Address'
+      age:
+        type: integer
+        format: int32
+      cars:
+        type: array
+        items:
+          $ref: '#/definitions/Car'
+      createdAt:
+        type: string
+        format: date-time
+      firstName:
+        type: string
+      id:
+        type: string
+        pattern: ^[0-9a-fA-F]{24}$
+      insurance:
+        type: boolean
+      lastName:
+        type: string
+    title: PersonReq
+  PersonRes:
+    type: object
+    properties:
+      address:
+        $ref: '#/definitions/Address'
+      age:
+        type: integer
+        format: int32
+      cars:
+        type: array
+        items:
+          $ref: '#/definitions/Car'
+      createdAt:
+        type: string
+        format: date-time
+      firstName:
+        type: string
+      id:
+        type: string
+        pattern: ^[0-9a-fA-F]{24}$
+      insurance:
+        type: boolean
+      lastName:
+        type: string
+    title: PersonRes

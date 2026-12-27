@@ -1,0 +1,27 @@
+{
+  "validator": {
+    "name": "Swagger Validator (swagger-validator-v2, swagger-parser)",
+    "image": "swaggerapi/swagger-validator-v2:v2.1.9",
+    "endpoint": "POST /validator/debug",
+    "options": "defaults"
+  },
+  "validated_on": "2026-12-26T16:30:56+01:00",
+  "files": {
+    "person-controller-openapi.json": {
+      "messages": [],
+      "schemaValidationMessages": []
+    },
+    "person-controller-openapi.yaml": {
+      "messages": [],
+      "schemaValidationMessages": []
+    },
+    "person-controller-swagger.json": {
+      "messages": [],
+      "schemaValidationMessages": []
+    },
+    "person-controller-swagger.yaml": {
+      "messages": [],
+      "schemaValidationMessages": []
+    }
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Quick start project",
+    "description": "Quick start project using Java, Spring boot and MongoDB",
+    "contact": {
+      "name": "Maxime Beugnet",
+      "url": "https://github.com/MaBeuLux88",
+      "email": "maxime.beugnet@gmail.com"
+    },
+    "license": {
+      "name": "Apache License Version 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "person-controller",
+      "description": "Person Controller"
+    }
+  ],
+  "paths": {
+    "/api/person": {
+      "put": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "putPerson",
+        "operationId": "putPersonUsingPUT",
+        "requestBody": {
+          "description": "person",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonRes"
+                }
+              }
+            }
+          }
+        },
+        "x-codegen-request-body-name": "person"
+      },
+      "post": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "postPerson",
+        "operationId": "postPersonUsingPOST",
+        "requestBody": {
+          "description": "person",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonRes"
+                }
+              }
+            }
+          }
+        },
+        "x-codegen-request-body-name": "person"
+      }
+    },
+    "/api/person/{id}": {
+      "get": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "getPerson",
+        "operationId": "getPersonUsingGET",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonRes"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {}
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "deletePerson",
+        "operationId": "deletePersonUsingDELETE",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/persons": {
+      "get": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "getPersons",
+        "operationId": "getPersonsUsingGET",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PersonRes"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "putPerson",
+        "operationId": "putPersonUsingPUT_1",
+        "requestBody": {
+          "description": "persons",
+          "content": {
+            "application/json": {
+              "schema": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PersonReq"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            }
+          }
+        },
+        "x-codegen-request-body-name": "persons"
+      },
+      "post": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "postPersons",
+        "operationId": "postPersonsUsingPOST",
+        "requestBody": {
+          "description": "persons",
+          "content": {
+            "application/json": {
+              "schema": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PersonReq"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PersonRes"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codegen-request-body-name": "persons"
+      },
+      "delete": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "deletePersons",
+        "operationId": "deletePersonsUsingDELETE",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/persons/averageAge": {
+      "get": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "averageAge",
+        "operationId": "averageAgeUsingGET",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "number",
+                  "format": "double"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/persons/count": {
+      "get": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "getCount",
+        "operationId": "getCountUsingGET",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/persons/{ids}": {
+      "get": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "getPersons",
+        "operationId": "getPersonsUsingGET_1",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "path",
+            "description": "ids",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "pattern": "^[0-9a-fA-F]{24}$",
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PersonRes"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "person-controller"
+        ],
+        "summary": "deletePersons",
+        "operationId": "deletePersonsUsingDELETE_1",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "path",
+            "description": "ids",
+            "required": true,
+            "style": "simple",
+            "explode": false,
+            "schema": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "pattern": "^[0-9a-fA-F]{24}$",
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Address": {
+        "title": "Address",
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "postcode": {
+            "type": "string",
+            "nullable": true
+          },
+          "street": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "Car": {
+        "title": "Car",
+        "type": "object",
+        "properties": {
+          "brand": {
+            "type": "string",
+            "nullable": true
+          },
+          "maxSpeedKmH": {
+            "type": "number",
+            "format": "float",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PersonReq": {
+        "title": "PersonReq",
+        "type": "object",
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Car"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "type": "string"
+          },
+          "insurance": {
+            "type": "boolean"
+          },
+          "lastName": {
+            "type": "string"
+          }
+        }
+      },
+      "PersonRes": {
+        "title": "PersonRes",
+        "type": "object",
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Car"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "type": "string"
+          },
+          "insurance": {
+            "type": "boolean"
+          },
+          "lastName": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "x-original-swagger-version": "2.0"
+}

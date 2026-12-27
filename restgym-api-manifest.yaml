@@ -1,0 +1,52 @@
+# RESTgym API manifest
+manifest_version: 1
+
+id: person-controller
+name: Person Controller
+version: "1.0.0"                  # commit 48d1f8f
+description: CRUD API for persons, from a quick start project using Java, Spring Boot and MongoDB.
+domain: user-management
+license: Apache-2.0
+repository: https://github.com/mongodb-developer/java-spring-boot-mongodb-starter
+technology:
+  language: java
+  framework: Spring Boot          # 2.4.2
+  database: MongoDB               # 7.0, in the container as a replica set with one node (the API uses transactions), empty at each start
+
+original_specification:           # Swagger 2.0 from /v2/api-docs (springfox 3 also serves an OpenAPI 3.0 version at /v3/api-docs)
+  version: "2.0"
+  format: json
+  origin: generated
+  created_by: springfox 3.0.0
+  file: original/person-controller-swagger.json
+  source: "runtime: /v2/api-docs"
+
+authentication: none
+
+# 5XX responses are of two kinds. The API answers with the exception itself (cause, stack trace and message, in JSON): the
+# message is kept. When Jackson cannot write the exception (invalid JSON or wrong types in a request), the body is cut and
+# followed by the default error of Spring: the original message of Jackson is kept or, if it is not there, the first three
+# methods of the stack trace, as for the exceptions without a message (e.g., NullPointerException). The errors raised before
+# the API is called (e.g., multipart requests without a boundary) are only the default error of Spring: the error is kept,
+# without the path, since it is the same failure for all the operations. The values sent by the tools repeated in the
+# messages are replaced
+# Threshold: just above the highest similarity between two different failures, 0.913 (a number sent instead of an object,
+# for two types, e.g., ObjectId and Car)
+server_errors:
+  similarity_threshold: 0.92
+  preprocessing:
+    - json_fields: {fields: [message], min_length: 5}     # 5: not the null of an exception without a message
+    - extract: {pattern: '"originalMessage":"((?:[^"\\]|\\.)*)"', group: 1}
+    - replace: {pattern: '(?s)^(?:\{"cause":)+null,"stackTrace":\[\{"methodName":"([^"]*)","fileName":"([^".]*)[^}]*\},\{"methodName":"([^"]*)"[^}]*\},\{"methodName":"([^"]*)".*$', with: '\2 \1 \3 \4'}
+    - replace: {pattern: 'invoke0$', with: 'invoke'}     # Java replaces invoke0 with invoke after the first calls
+    - replace: {pattern: '(reportOverflowInt) \w+$', with: '\1'}
+    - json_fields: {fields: [error]}     # raised before the controllers: a multipart body without boundary, for all the operations
+    - replace: {pattern: '(?s)(representation of an ObjectId: )\[.*\]', with: '\1<value>'}
+    - replace: {pattern: '\S+ (can not be converted into a)', with: '<value> \1'}
+    - replace: {pattern: '(?s)(from String) \\".*?\\"(?=: (?:not a valid|only \\"true\\"|Overflow))', with: '\1 <value>'}
+    - replace: {pattern: '(Overflow: numeric value) \(.*?\)', with: '\1 <value>'}
+    - replace: {pattern: '(from number) \S+(?=: not a valid)', with: '\1 <value>'}
+    - replace: {pattern: '(?s)(Failed to parse Date value) ''.*?''(?=: )', with: '\1 <value>'}
+    - replace: {pattern: '(?s)(Cannot parse date) \\".*?\\"(?=: (?:not compatible|while it seems))', with: '\1 <value>'}
+    - replace: {pattern: '(?s)(deserialize from [\w-]+ value) \(.*\)$', with: '\1 (<value>)'}
+    - replace: {pattern: 'VALUE_(?:TRUE|FALSE)', with: 'VALUE_BOOLEAN'}
